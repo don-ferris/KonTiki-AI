@@ -1,0 +1,109 @@
+#===============================================================
+# Functions
+#===============================================================
+
+#
+# Change directory then list contents
+#
+
+cdls() {
+    cd "$1" || return
+    .
+}
+
+alias cdd='cdls'
+alias lscd='cdls'
+
+#
+# Make directory and enter it
+#
+
+md() {
+    mkdir -p "$1" &&
+    cd "$1" &&
+    .
+}
+
+#
+# Docker workspace
+#
+
+go() {
+
+    local DIR="$HOME/docker"
+
+    if [[ -d "$DIR/$1" ]]; then
+        cd "$DIR/$1"
+    else
+        cd "$DIR"
+    fi
+
+    .
+}
+
+#
+# Scripts directory
+#
+
+
+scripts() {
+
+    local DIR="$HOME/scripts"
+
+    mkdir -p "$DIR"
+
+    pushd "$DIR" >/dev/null || return
+
+    chmod +x * 2>/dev/null
+
+    ls -al
+
+    echo
+    echo "Current directory is now ~/scripts."
+    echo "Use 'popd' to return."
+}
+
+ver() {
+    case "$(uname -s)" in
+        Darwin)
+            sw_vers
+            ;;
+        Linux)
+            if [[ -r /etc/os-release ]]; then
+                . /etc/os-release
+                printf "%s %s" "$NAME" "$VERSION"
+            else
+                uname -sr
+            fi
+            ;;
+        *)
+            uname -a
+            ;;
+    esac
+}
+
+
+alias scr='scripts'
+
+#
+# Public IP
+#
+
+publicip() {
+    curl ipinfo.io/ip
+}
+
+#
+# Quick ping
+#
+
+ping() {
+
+    if [[ -z "$1" ]]; then
+        echo "Usage: ping hostname"
+        return
+    fi
+
+    ping -c 4 "$1"
+}
+

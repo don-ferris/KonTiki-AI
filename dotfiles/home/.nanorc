@@ -1,0 +1,65 @@
+#===============================================================
+# Nano Configuration
+#===============================================================
+
+#===============================================================
+# Display
+#===============================================================
+
+set linenumbers
+set indicator
+set softwrap
+
+#===============================================================
+# Editing
+#===============================================================
+
+set autoindent
+set smarthome
+set mouse
+set tabsize 4
+set tabstospaces
+
+#===============================================================
+# Convenience
+#===============================================================
+
+set historylog
+set positionlog
+set locking
+set atblanks
+set afterends
+
+#===============================================================
+# Syntax Highlighting
+#===============================================================
+
+include "/opt/homebrew/share/nano/*.nanorc"
+
+#===============================================================
+# Key Bindings
+#===============================================================
+
+# Familiar shortcuts
+bind ^X cut main
+bind ^C copy main
+bind ^V paste all
+bind ^Q exit all
+bind ^S savefile main
+
+# Search
+bind ^F whereis all
+bind ^G findnext all
+bind ^D findprevious all
+bind ^R replace main
+
+# Navigation
+bind ^A mark main
+bind ^T gotoline main
+
+# Undo / Redo
+bind ^Z undo main
+bind ^Y redo main
+
+# Remove Nano defaults that conflict with the above
+unbind ^Y all

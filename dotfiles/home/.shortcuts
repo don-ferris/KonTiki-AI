@@ -1,0 +1,83 @@
+#===============================================================
+# Command Shortcuts
+#===============================================================
+
+#
+# Directory Listings
+#
+
+alias .='ls -CAF'
+alias ,='ls -lhAF'
+
+#
+# Directory Navigation
+#
+
+alias ..='cd .. && ls'
+alias ...='cd ../.. && ls'
+alias ~='cd ~'
+
+#
+# Editing
+#
+
+alias edit='nano'
+alias reload='source ~/.zshrc'
+
+alias shc='nano ~/.shortcuts && reload'
+alias edshc='nano ~/.shortcuts && reload'
+
+alias env='nano ~/.env && reload'
+alias edenv='nano ~/.env && reload'
+
+alias fn='nano ~/.functions && reload'
+alias edfn='nano ~/.functions && reload'
+
+alias brc='nano ~/.zshrc && reload'
+alias edbrc='nano ~/.zshrc && reload'
+
+#
+# Calculator
+#
+
+alias calc='bc -l'
+
+#
+# Docker
+#
+
+alias dcup='docker compose up -d'
+alias dcdown='docker compose down'
+alias dcdn='docker compose down'
+
+alias edcy='[ -e docker-compose.yaml ] && nano docker-compose.yaml || nano docker-compose.yml'
+
+#
+# Git
+#
+
+alias gs='git status'
+alias gl='git log --oneline --graph --decorate'
+alias gd='git diff'
+alias gc='git commit'
+alias gp='git push'
+alias gpl='git pull'
+
+#
+# Python
+#
+
+alias py='python3'
+
+#
+# Miscellaneous
+#
+
+alias myip='curl ipinfo.io/ip'
+alias nuke='rm -rf'
+alias S='sudo'
+
+alias shortcuts='alias'
+alias thispc='uname -a'
+alias whereami='hostname'
+
